@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ms. Sarah · 파닉스 클래스</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #FF6B6B;
+    --yellow: #FFD166;
+    --green: #06D6A0;
+    --teal: #4ECDC4;
+    --purple: #A78BFA;
+    --cream: #FFFDF7;
+    --dark: #1a1a2e;
+    --gray: #6b7280;
+    --light-gray: #f3f4f6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    max-width: 480px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* Rainbow stripe */
+  .stripe {
+    height: 10px;
+    display: flex;
+  }
+  .stripe span { flex: 1; }
+  .stripe .s1 { background: var(--red); }
+  .stripe .s2 { background: var(--yellow); }
+  .stripe .s3 { background: var(--green); }
+  .stripe .s4 { background: var(--teal); }
+  .stripe .s5 { background: var(--purple); }
+
+  /* HERO */
+  .hero {
+    background: var(--cream);
+    padding: 28px 24px 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: #7C5000;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    font-family: 'Nunito', sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  .hero h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 .highlight {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 2px 14px;
+    border-radius: 30px;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+  }
+  .tag-green { background: var(--green); color: #024a38; }
+  .tag-purple { background: var(--purple); color: #3b1f8c; }
+
+  /* ALPHABET STRIP */
+  .alpha-strip {
+    background: #F0EDFF;
+    padding: 12px 0;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--purple);
+    opacity: 0.85;
+    letter-spacing: 3px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* SECTION */
+  section {
+    padding: 28px 20px;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 12px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 16px;
+    line-height: 1.3;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* PROMISE */
+  .promise {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 0 20px 24px;
+    border: 1.5px solid #f0f0f0;
+  }
+
+  .promise-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 14px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .promise-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 11px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #374151;
+  }
+
+  .promise-item:last-child { margin-bottom: 0; }
+
+  .check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 11px;
+    color: white;
+    font-weight: 900;
+  }
+
+  /* CLASS FORMAT */
+  .format-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .format-card {
+    border-radius: 16px;
+    padding: 16px 14px;
+    position: relative;
+  }
+
+  .format-card.hero-card {
+    background: var(--teal);
+    grid-column: 1;
+  }
+
+  .format-card.secondary-card {
+    background: #F0EDFF;
+    border: 1.5px solid var(--purple);
+    grid-column: 2;
+  }
+
+  .format-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: #7C5000;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .format-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .format-card.hero-card .format-card-title { color: #024a38; }
+  .format-card.secondary-card .format-card-title { color: #5b3db0; }
+
+  .format-card-main {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.2;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .format-card.hero-card .format-card-main { color: white; }
+  .format-card.secondary-card .format-card-main { color: #3b1f8c; }
+
+  .format-card-sub {
+    font-size: 11px;
+    margin-top: 5px;
+  }
+
+  .format-card.hero-card .format-card-sub { color: #d0f4f0; }
+  .format-card.secondary-card .format-card-sub { color: #8b6dcc; }
+
+  /* PHILOSOPHY */
+  .philosophy { background: #F7F3FF; }
+
+  .phil-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--purple);
+  }
+
+  .phil-card:nth-child(1) { border-left-color: var(--red); }
+  .phil-card:nth-child(2) { border-left-color: var(--green); }
+  .phil-card:nth-child(3) { border-left-color: var(--purple); }
+
+  .phil-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .phil-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 5px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .phil-desc {
+    font-size: 13px;
+    color: #4b5563;
+    line-height: 1.65;
+  }
+
+  /* CURRICULUM TIMELINE */
+  .curriculum { background: white; }
+
+  .month-block {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 24px;
+  }
+
+  .month-block::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 28px;
+    bottom: -24px;
+    width: 2px;
+    background: #e5e7eb;
+  }
+
+  .month-block:last-child::before { display: none; }
+
+  .month-dot {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+
+  .month-block:nth-child(1) .month-dot { background: var(--red); }
+  .month-block:nth-child(2) .month-dot { background: var(--teal); }
+  .month-block:nth-child(3) .month-dot { background: var(--purple); }
+
+  .month-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .month-num {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .month-block:nth-child(1) .month-num { background: #FFE8E8; color: #c0392b; }
+  .month-block:nth-child(2) .month-num { background: #E1F5EE; color: #0F6E56; }
+  .month-block:nth-child(3) .month-num { background: #F0EDFF; color: #5b3db0; }
+
+  .month-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--dark);
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .month-body {
+    background: var(--light-gray);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .month-body p {
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+
+  .month-body p:last-child { margin-bottom: 0; }
+
+  .month-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .month-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .month-block:nth-child(1) .month-tag { background: #FFE8E8; color: #c0392b; }
+  .month-block:nth-child(2) .month-tag { background: #E1F5EE; color: #0F6E56; }
+  .month-block:nth-child(3) .month-tag { background: #F0EDFF; color: #5b3db0; }
+
+  /* TEACHER */
+  .teacher { background: var(--cream); }
+
+  .teacher-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    border: 1.5px solid #f0f0f0;
+  }
+
+  .teacher-name {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--dark);
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .teacher-role {
+    font-size: 12px;
+    color: var(--gray);
+    margin-bottom: 12px;
+  }
+
+  .teacher-quote {
+    font-size: 14px;
+    font-style: italic;
+    color: #374151;
+    line-height: 1.7;
+    border-left: 3px solid var(--yellow);
+    padding-left: 12px;
+    margin-bottom: 14px;
+  }
+
+  .teacher-cred {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.5;
+  }
+
+  .cred-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  /* LEVEL 2 */
+  .level2 { background: #F7F3FF; }
+
+  .level2-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .flow-step {
+    background: white;
+    border: 1.5px solid var(--purple);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b3db0;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .flow-arrow {
+    color: var(--purple);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .level2-note {
+    font-size: 13px;
+    color: #4b5563;
+    line-height: 1.65;
+    text-align: center;
+    background: white;
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  /* PRICING */
+  .pricing { background: white; }
+
+  .weekly-hero {
+    background: var(--red);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .weekly-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .weekly-price {
+    font-size: 52px;
+    font-weight: 900;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .weekly-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .trial-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFF3CD;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+  }
+
+  .trial-row-left { }
+
+  .trial-row-label {
+    font-size: 12px;
+    color: #7C5000;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .trial-row-desc {
+    font-size: 11px;
+    color: #a07000;
+    margin-top: 2px;
+  }
+
+  .trial-row-price {
+    font-size: 26px;
+    font-weight: 900;
+    color: #7C5000;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .price-note {
+    font-size: 11px;
+    color: #9ca3af;
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--cream);
+    padding: 28px 20px 32px;
+    text-align: center;
+  }
+
+  .cta-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 14px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .kakao-btn {
+    display: block;
+    background: #FFE800;
+    border-radius: 30px;
+    padding: 16px 24px;
+    text-align: center;
+    text-decoration: none;
+    margin-bottom: 10px;
+  }
+
+  .kakao-btn-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7C5000;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .kakao-btn-id {
+    font-size: 20px;
+    font-weight: 900;
+    color: #3A3000;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .cta-sub {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  .footer {
+    font-size: 11px;
+    color: #d1d5db;
+    text-align: center;
+    padding: 12px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  /* Divider dots */
+  .dot-divider {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 0 20px;
+  }
+  .dot-divider span {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP STRIPE -->
+<div class="stripe">
+  <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">미국 유학파 선생님의 영어 수업</div>
+  <h1>소규모<br><span class="highlight">파닉스 클래스</span></h1>
+  <p class="hero-sub" style="margin-top:14px;">영어유치원 없이도, 제대로 된 영어 기초를<br>만들 수 있습니다.</p>
+  <div class="hero-tags">
+    <span class="tag tag-green">5–7세</span>
+    <span class="tag tag-purple">주 4회</span>
+  </div>
+</div>
+
+<!-- ALPHABET STRIP -->
+<div class="alpha-strip">A &nbsp; B &nbsp; C &nbsp; D &nbsp; E &nbsp; F &nbsp; G &nbsp; H &nbsp; I &nbsp; J &nbsp; K &nbsp; L &nbsp; M &nbsp; N &nbsp; O &nbsp; P &nbsp; Q &nbsp; R &nbsp; S &nbsp; T &nbsp; U &nbsp; V &nbsp; W &nbsp; X &nbsp; Y &nbsp; Z</div>
+
+<!-- PROMISE -->
+<div class="promise" style="margin-top:24px;">
+  <div class="promise-title">12주 후, 아이가 달라집니다</div>
+  <div class="promise-item">
+    <div class="check">✓</div>
+    <span>영어가 암기 과목이 아니라, 이해하고 사용하는 언어로 바뀝니다</span>
+  </div>
+  <div class="promise-item">
+    <div class="check">✓</div>
+    <span>외운 게 아니라 소리를 조합해서 단어를 스스로 읽기 시작합니다</span>
+  </div>
+  <div class="promise-item">
+    <div class="check">✓</div>
+    <span>처음 보는 단어도 두려워하지 않고 읽기를 시도합니다</span>
+  </div>
+  <div class="promise-item">
+    <div class="check">✓</div>
+    <span>간단한 문장을 읽고 말하면서 자신감을 키웁니다</span>
+  </div>
+</div>
+
+<!-- CLASS FORMAT -->
+<section>
+  <div class="section-label">수업 방식</div>
+  <div class="format-grid">
+    <div class="format-card hero-card">
+      <div class="format-badge">★ 핵심 수업</div>
+      <div class="format-card-title">개인 ZOOM 수업</div>
+      <div class="format-card-main">1:1<br>주 3회</div>
+      <div class="format-card-sub">선생님과 단둘이 집중!</div>
+    </div>
+    <div class="format-card secondary-card">
+      <div style="height:22px;"></div>
+      <div class="format-card-title">오프라인 그룹</div>
+      <div class="format-card-main">최대 4명<br>주 1회</div>
+      <div class="format-card-sub">토요일 · 아이들 집에서</div>
+    </div>
+  </div>
+
+  <!-- Offline homes + friends callout -->
+  <div style="background:#E8F8F5; border-radius:16px; padding:16px; margin-top:14px; border:1.5px solid #06D6A0;">
+    <div style="font-size:13px; color:#024a38; line-height:1.7; margin-bottom:10px;">
+      🏠 오프라인 수업은 <strong>아이들 집을 돌아가며</strong> 진행됩니다. 익숙한 공간에서 배울 때 아이들이 훨씬 자신있게 참여합니다.
+    </div>
+    <div style="background:white; border-radius:12px; padding:12px 14px; border:1.5px dashed #06D6A0;">
+      <div style="font-size:13px; font-weight:700; color:#024a38; margin-bottom:3px; font-family:'Nunito',sans-serif;">👫 친한 친구끼리 같이 신청하면 더 좋아요!</div>
+      <div style="font-size:12px; color:#036b52; line-height:1.6;">아는 얼굴들과 함께라면 아이가 훨씬 편안하고 적극적으로 참여합니다. 친구 그룹이 있다면 함께 문의해 주세요!</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <div class="section-label">수업 철학</div>
+  <div class="section-title">왜 이 방식으로 가르칠까요?</div>
+
+  <div class="phil-card">
+    <span class="phil-icon">🔄</span>
+    <div class="phil-title">반복이 진짜 실력을 만들어요</div>
+    <div class="phil-desc">한 번 배운 단어는 금방 잊어버립니다. 다양한 맥락에서 여러 번 만나야 비로소 "아, 이 단어!" 하고 자동으로 읽히게 됩니다. 이 수업은 그 반복을 자연스럽게 설계했습니다.</div>
+  </div>
+
+  <div class="phil-card">
+    <span class="phil-icon">🗣️</span>
+    <div class="phil-title">읽기와 말하기는 함께 자라요</div>
+    <div class="phil-desc">읽기와 말하기를 따로 가르치지 않습니다. 읽은 것을 바로 말로 표현하는 연습을 통해, 언어가 교실 밖 실제 생활로 연결됩니다.</div>
+  </div>
+
+  <div class="phil-card">
+    <span class="phil-icon">🧠</span>
+    <div class="phil-title">아이 속도에 맞게 차근차근</div>
+    <div class="phil-desc">한꺼번에 너무 많은 내용을 주입하면 오히려 더 느려집니다. 배운 것을 충분히 소화할 시간을 주는 것, 그게 이 수업 설계의 핵심입니다.</div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum">
+  <div class="section-label">커리큘럼</div>
+  <div class="section-title">3개월 동안 무엇을 배우나요?</div>
+
+  <div class="month-block">
+    <div class="month-dot"></div>
+    <div class="month-header">
+      <span class="month-num">Month 1</span>
+      <span class="month-title">파닉스 시작 + 블렌딩 도입</span>
+    </div>
+    <div class="month-body">
+      <p>a–z 음가(각 알파벳의 소리)를 하나씩 배우면서, 배운 소리들을 바로 조합해 단어를 만들기 시작합니다.</p>
+      <p>예: c + a + t → "cat"! 외운 게 아니라 소리를 합쳐서 읽어내는 첫 경험을 합니다.</p>
+      <p>읽은 단어를 문장으로 말하는 연습도 함께합니다: "I see a cat."</p>
+      <div class="month-tag-row">
+        <span class="month-tag">a–z 음가 시작</span>
+        <span class="month-tag">블렌딩 도입</span>
+        <span class="month-tag">단어 읽기</span>
+        <span class="month-tag">말하기 연결</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="month-block">
+    <div class="month-dot"></div>
+    <div class="month-header">
+      <span class="month-num">Month 2</span>
+      <span class="month-title">음가 완성 + 블렌딩 강화</span>
+    </div>
+    <div class="month-body">
+      <p>나머지 a–z 음가를 완성하고, 블렌딩이 점점 자연스러워집니다. 더 긴 단어, 더 다양한 조합에 도전합니다.</p>
+      <p>중간에 복습 주간을 두어, 배운 내용이 머릿속에 단단히 자리잡을 시간을 줍니다.</p>
+      <p>이 달 말이 되면 처음 보는 단어도 "읽어보려는" 시도가 시작됩니다.</p>
+      <div class="month-tag-row">
+        <span class="month-tag">a–z 음가 완성</span>
+        <span class="month-tag">블렌딩 강화</span>
+        <span class="month-tag">복습 주간</span>
+        <span class="month-tag">스스로 읽기 시작</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="month-block">
+    <div class="month-dot"></div>
+    <div class="month-header">
+      <span class="month-num">Month 3</span>
+      <span class="month-title">스스로 읽기 완성 + 내재화</span>
+    </div>
+    <div class="month-body">
+      <p>이제 배운 것을 충분히 익히는 시간입니다. 새로운 내용을 넣는 것보다, 지금까지 배운 것이 자연스럽게 몸에 배도록 합니다.</p>
+      <p>단어 읽기에서 짧은 문장 읽기로 확장되고, Level 2를 편안하게 시작할 준비가 됩니다.</p>
+      <div class="month-tag-row">
+        <span class="month-tag">읽기 내재화</span>
+        <span class="month-tag">짧은 문장</span>
+        <span class="month-tag">자신감 완성</span>
+        <span class="month-tag">Level 2 준비</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section class="teacher">
+  <div class="section-label">선생님 소개</div>
+  <div class="teacher-card">
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+      <img src="data:image/png;base64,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" alt="Ms. Sarah" style="width:72px; height:72px; border-radius:50%; object-fit:cover; object-position:center top; border:3px solid #FFD166; flex-shrink:0;"/>
+      <div>
+        <div class="teacher-name">Ms. Sarah (임시연)</div>
+        <div class="teacher-role">English Educator</div>
+      </div>
+    </div>
+    <div class="teacher-quote">영어는 외우는 게 아니라 경험하는 것 — 그 믿음으로 이 프로그램을 만들었습니다.</div>
+    <div class="teacher-cred"><div class="cred-dot"></div><span>International School Bangkok (ISB) 졸업 · 12년 영어 몰입 교육</span></div>
+    <div class="teacher-cred"><div class="cred-dot"></div><span>Washington University in St. Louis · 심리학 전공 (미국 상위 20위)</span></div>
+    <div class="teacher-cred"><div class="cred-dot"></div><span>뉴베리 수상작 기반 북클럽 커리큘럼 디자이너 · 5–13세</span></div>
+    <div class="teacher-cred"><div class="cred-dot"></div><span>미국 Moreland University 영어 교육 자격증 취득 과정 중</span></div>
+  </div>
+</section>
+
+<!-- LEVEL 2 -->
+<section class="level2">
+  <div class="section-label">다음 단계</div>
+  <div class="section-title">Level 2: Reading & Fluency (8주)</div>
+  <div class="level2-flow">
+    <div class="flow-step">읽기</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">말하기</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">문장</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">그림책</div>
+  </div>
+  <div class="level2-note">약 5개월 후, 아이는 영어 그림책을 스스로 읽는 단계에 도달합니다.</div>
+</section>
+
+
+<!-- HOMEWORK -->
+<section style="background:#FFFDF7;">
+  <div class="section-label">숙제 안내</div>
+  <div class="section-title">매주 PDF 학습지를 미리 드려요</div>
+
+  <div style="background:white; border-radius:16px; padding:18px; border:1.5px solid #f0f0f0; margin-bottom:12px;">
+    <div style="display:flex; align-items:flex-start; gap:12px; margin-bottom:12px;">
+      <div style="width:36px; height:36px; border-radius:50%; background:#FFD166; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px;">📄</div>
+      <div>
+        <div style="font-size:14px; font-weight:700; color:#1a1a2e; margin-bottom:3px; font-family:'Nunito',sans-serif;">매주 학습지 PDF 발송</div>
+        <div style="font-size:13px; color:#4b5563; line-height:1.65;">그 주 수업 내용에 맞는 학습지를 미리 카카오톡으로 보내드립니다. 인쇄하거나 태블릿으로 바로 사용하실 수 있어요.</div>
+      </div>
+    </div>
+
+    <!-- Timeline rows -->
+    <div style="background:#F7F3FF; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="background:#A78BFA; color:white; font-size:11px; font-weight:700; padding:3px 10px; border-radius:8px; font-family:'Nunito',sans-serif; white-space:nowrap;">첫 주</span>
+        <span style="font-size:13px; color:#374151;">월요일 오전 중으로 발송</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="background:#A78BFA; color:white; font-size:11px; font-weight:700; padding:3px 10px; border-radius:8px; font-family:'Nunito',sans-serif; white-space:nowrap;">매주</span>
+        <span style="font-size:13px; color:#374151;">일요일까지 다음 주 학습지 발송</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printed booklet option -->
+  <div style="background:#FFF3CD; border-radius:16px; padding:18px; border:1.5px solid #FFD166;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+      <div style="font-size:14px; font-weight:700; color:#7C5000; font-family:'Nunito',sans-serif;">📚 인쇄본 북클릿 옵션</div>
+      <div style="text-align:right;">
+        <div style="font-size:18px; font-weight:900; color:#7C5000; font-family:'Nunito',sans-serif;">2,000원</div>
+        <div style="font-size:10px; color:#a07000;">/ 주</div>
+      </div>
+    </div>
+    <div style="font-size:13px; color:#7C5000; line-height:1.65;">직접 인쇄가 번거로우신 분들을 위한 옵션입니다. 매주 토요일 오프라인 수업 후 배부해 드립니다. 필요하신 분만 신청하시면 됩니다.</div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="section-label">수강료</div>
+  <div class="section-title">먼저 체험해보세요</div>
+
+  <div class="weekly-hero">
+    <div class="weekly-label">주 수강료</div>
+    <div class="weekly-price">45,000원</div>
+    <div class="weekly-sub">그룹이 구성되는 대로 시작합니다</div>
+  </div>
+
+  <!-- Trial with discount badge -->
+  <div class="trial-row" style="margin-top:10px; position:relative;">
+    <div class="trial-row-left">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px;">
+        <div class="trial-row-label">첫 주 체험</div>
+        <span style="background:#FF6B6B; color:white; font-size:10px; font-weight:700; padding:2px 7px; border-radius:8px; font-family:'Nunito',sans-serif;">5,000원 할인</span>
+      </div>
+      <div class="trial-row-desc">줌 3회 + 오프라인 1회</div>
+    </div>
+    <div>
+      <div style="font-size:12px; color:#9ca3af; text-decoration:line-through; text-align:right; font-family:'Nunito',sans-serif;">45,000원</div>
+      <div class="trial-row-price">40,000원</div>
+    </div>
+  </div>
+
+  <p class="price-note">* 체험 후 바로 주 45,000원으로 이어집니다</p>
+</section>
+
+<!-- DOT DIVIDER -->
+<div class="dot-divider">
+  <span style="background:var(--red)"></span>
+  <span style="background:var(--yellow)"></span>
+  <span style="background:var(--green)"></span>
+  <span style="background:var(--teal)"></span>
+  <span style="background:var(--purple)"></span>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-title">지금 문의하세요 😊</div>
+  <a href="https://open.kakao.com/sarahlim0617" class="kakao-btn">
+    <div class="kakao-btn-label">KakaoTalk</div>
+    <div class="kakao-btn-id">sarahlim0617</div>
+  </a>
+  <p class="cta-sub">커리큘럼 질문, 수업 방식, 아이에게 맞는지<br>무엇이든 편하게 물어보세요</p>
+</div>
+
+<!-- BOTTOM STRIPE -->
+<div class="stripe">
+  <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span>
+</div>
+
+<div class="footer">Ms. Sarah (임시연) · Level 1 Reading Foundation Program · 2026</div>
+
+</body>
+</html>
